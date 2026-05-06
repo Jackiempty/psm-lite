@@ -1,10 +1,10 @@
 # todo.md
 
 ## 階段一：環境與基礎設施建置 (Phase 1: Infrastructure)
-- [ ] 初始化 Python 專案與虛擬環境。
-- [ ] 撰寫 `requirements.txt` (包含 streamlit, sqlite3 等必要套件)。
-- [ ] 設計 SQLite 資料庫 Schema (需包含場所基本資料、案件狀態、負責人、財務數據、歷史案件等關聯表)。
-- [ ] 建立資料庫連線與自動回寫機制 (CRUD 操作封裝)。
+- [x] 初始化 Python 專案與虛擬環境。
+- [x] 撰寫 `requirements.txt` (包含 streamlit, sqlite3 等必要套件)。
+- [x] 設計 SQLite 資料庫 Schema (需包含場所基本資料、案件狀態、負責人、財務數據、歷史案件等關聯表)。
+- [x] 建立資料庫連線與自動回寫機制 (CRUD 操作封裝)。
 
 ## 階段二：核心邏輯與排程開發 (Phase 2: Core Logic & Scheduler)
 - [ ] 開發「自動化提醒與案件生成機制」：
