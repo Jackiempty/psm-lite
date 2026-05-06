@@ -1,0 +1,25 @@
+# 不要把本機虛擬環境打包進去
+.venv/
+venv/
+
+# Python 快取
+__pycache__/
+*.pyc
+*.pyo
+
+# 避免覆蓋容器內的資料庫與機密資訊
+*.db
+*.sqlite3
+.streamlit/secrets.toml
+
+# 版本控制與 IDE 相關
+.git/
+.gitignore
+.dockerignore
+.vscode/
+.idea/
+
+# 文件與建置腳本 (容器執行時不需要)
+*.md
+start_system.vbs
+install.bat

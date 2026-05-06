@@ -82,7 +82,7 @@ def page_case_management():
     st.divider()
     
     case_detail = fetch_one("SELECT * FROM cases WHERE id = ?", (selected_case['id'],))
-    client_detail = fetch_one("SELECT * FROM clients WHERE id = ?", (selected_case['client_id'],))
+    client_detail = fetch_one("SELECT * FROM clients WHERE id = ?", (case_detail['client_id'],))
     step_data = json.loads(case_detail['step_data'] or "{}")
     
     st.subheader(f"目前階段：Step {selected_case['current_step']}")

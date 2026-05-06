@@ -1,0 +1,70 @@
+# ========================
+# Python & Environment
+# ========================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# ========================
+# Virtual Environments
+# ========================
+.venv/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# ========================
+# Database & File Storage
+# ========================
+# 忽略本地測試用的 SQLite 資料庫，避免覆蓋 NAS 上的正式資料
+*.db
+*.sqlite
+*.sqlite3
+# 若圖紙管理系統會產生暫存的圖片或 PDF 上傳檔，也應忽略其暫存目錄
+uploads/
+temp/
+
+# ========================
+# Streamlit
+# ========================
+# 忽略 Streamlit 的機密設定檔，但不忽略 config.toml (通常 config.toml 會共用主題或伺服器設定)
+.streamlit/secrets.toml
+
+# ========================
+# IDE & OS
+# ========================
+.vscode/*
+!.vscode/settings.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+
+# ========================
+# AI Agent Caches (依據你使用的工具)
+# ========================
+# 避免將 Agent 的對話快取或索引檔推上 Git，保留 agent.md 等文件即可
+.aider*
+.cline/
+.cursor/
