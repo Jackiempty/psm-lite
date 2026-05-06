@@ -20,8 +20,8 @@
 - [x] 整合前端介面與動態指派邏輯 (強制邏輯跳轉防呆機制)。
 
 ## 階段四：部署與交付物準備 (Phase 4: Deployment & Delivery)
-- [ ] 撰寫 Windows 單機一鍵啟動腳本 (`start_system.vbs`)。
-- [ ] 撰寫供 NAS 部署使用的 `Dockerfile` 與 `docker-compose.yml`。
-- [ ] 撰寫「部署說明文檔」。
-- [ ] 撰寫「系統操作手冊」。
-- [ ] 準備完整原始碼 (Source Code) 進行最終交付。
+- [x] 撰寫 Windows 單機一鍵啟動腳本 (`start_system.vbs`)。
+- [x] 撰寫供 NAS 部署使用的 `Dockerfile` 與 `docker-compose.yml`。
+- [x] 撰寫「部署說明文檔」。
+- [x] 撰寫「系統操作手冊」。
+- [x] 準備完整原始碼 (Source Code) 進行最終交付。

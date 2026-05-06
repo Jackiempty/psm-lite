@@ -1,0 +1,10 @@
+services:
+  psm-lite:
+    build: .
+    container_name: psm-lite-app
+    ports:
+      - "8501:8501"
+    volumes:
+      # 將資料庫掛載到外部以持久化資料
+      - ./psm-lite.db:/app/psm-lite.db
+    restart: unless-stopped
