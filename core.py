@@ -71,18 +71,37 @@ def advance_case_step(case_id: int, next_step: int, next_assignee: str, addition
     except json.JSONDecodeError:
         step_data = {}
         
+    next_decl_date = None
     if additional_data:
+        if 'next_declare_date' in additional_data:
+            next_decl_date = additional_data.pop('next_declare_date')
         step_data.update(additional_data)
         
     new_step_data_str = json.dumps(step_data, ensure_ascii=False)
+    is_history = 1 if next_step == 0 else 0
     
     update_sql = '''
         UPDATE cases 
         SET current_step = ?, 
             current_assignee = ?, 
             step_data = ?, 
+            is_history = ?,
             updated_at = CURRENT_TIMESTAMP
         WHERE id = ?
     '''
-    execute_query(update_sql, (next_step, next_assignee, new_step_data_str, case_id))
+    execute_query(update_sql, (next_step, next_assignee, new_step_data_str, is_history, case_id))
+
+    if next_decl_date:
+        # 回寫 cases 排程必要欄位
+        execute_query("UPDATE cases SET next_declare_date = ? WHERE id = ?", (next_decl_date, case_id))
+        
+        # 依需求規定：同步回寫到「客戶(場所)基礎資料表」 (需確保 DB 有此欄位，在此容錯執行)
+        client_id_res = fetch_one("SELECT client_id FROM cases WHERE id = ?", (case_id,))
+        if client_id_res:
+            try:
+                execute_query("ALTER TABLE clients ADD COLUMN next_declare_date DATE")
+            except:
+                pass # Already exists
+            execute_query("UPDATE clients SET next_declare_date = ? WHERE id = ?", (next_decl_date, client_id_res['client_id']))
+
 
