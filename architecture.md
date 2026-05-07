@@ -24,6 +24,6 @@
 *   **NAS 容器化環境**：提供 Dockerfile 與 docker-compose 配置，支援在 NAS 上以 Docker 容器化方式部署。
 
 ## 5. 核心模組 (Core Modules)
-*   **流程引擎模組 (Flow Engine)**：處理從「報價」、「現勘」到「結案」的狀態轉換，並強制執行邏輯跳轉。
+*   **流程引擎模組 (Flow Engine)**：處理從「報價」、「現勘」到「結案」的狀態轉換，並強制執行邏輯跳轉。支援雙向狀態跳轉與動態預設值綁定 (Two-way default binding) 的機制，確保退回與前進時表單資料不流失。
 *   **指派路由模組 (Assignment Router)**：實作動態指派機制，處理步驟完成後的負責人流轉。
 *   **自動化排程模組 (Automation Scheduler)**：每日定時掃描 SQLite 資料庫，觸發距離「下一次申報日期」 $\le 10$ 天的自動建案機制。

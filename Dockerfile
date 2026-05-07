@@ -13,7 +13,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 # 複製原始碼
 COPY . .
 
-# 暴露 Streamlit 預設預設埠
+# 暴露 Streamlit port
 EXPOSE 8501
 
 # 啟動指令

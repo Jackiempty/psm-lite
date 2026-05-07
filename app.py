@@ -122,7 +122,8 @@ def page_case_management():
         elif current_step == 4:
             st.markdown("**Step 4: 業主回覆狀況**")
             reply_opts = ["確認施作", "已找別人", "未回覆"]
-            owner_reply = st.radio("回覆狀況", reply_opts, index=reply_opts.index(step_data.get('step4_reply', '回覆狀況') if step_data.get('step4_reply') in reply_opts else 0))
+            default_index = reply_opts.index(step_data.get('step4_reply')) if step_data.get('step4_reply') in reply_opts else 0
+            owner_reply = st.radio("回覆狀況", reply_opts, index=default_index)
             new_step_data['step4_reply'] = owner_reply
             if owner_reply == "確認施作":
                 next_step = 5
@@ -144,7 +145,8 @@ def page_case_management():
             
         elif current_step == 7:
             st.markdown("**Step 7: 安排安檢**")
-            insp_date = st.date_input("預計安檢日期")
+            d7 = pd.to_datetime(step_data.get("step7_insp_date", datetime.today().strftime("%Y-%m-%d"))).date()
+            insp_date = st.date_input("預計安檢日期", value=d7)
             new_step_data['step7_insp_date'] = insp_date.strftime("%Y-%m-%d")
             next_step = 8 # 流程：7 -> 8
             
@@ -158,13 +160,15 @@ def page_case_management():
             st.markdown("**Step 6: 取碼與發包**")
             reg_code = st.text_input("檢查登記碼", value=step_data.get('step6_reg_code', ''))
             new_step_data['step6_reg_code'] = reg_code
-            dispatch_opt = st.radio("發包狀態", ["圖面待發包", "圖面免發包"])
+            d_opt_list = ["圖面待發包", "圖面免發包"]
+            dispatch_opt = st.radio("發包狀態", d_opt_list, index=d_opt_list.index(step_data.get('step6_dispatch')) if step_data.get('step6_dispatch') in d_opt_list else 0)
             new_step_data['step6_dispatch'] = dispatch_opt
             next_step = 9 # 流程：6 -> 9
             
         elif current_step == 9:
             st.markdown("**Step 9: 現場安檢結果**")
-            insp_res = st.radio("安檢結果", ["合格", "不合格"])
+            r9_list = ["合格", "不合格"]
+            insp_res = st.radio("安檢結果", r9_list, index=r9_list.index(step_data.get('step9_result')) if step_data.get('step9_result') in r9_list else 0)
             new_step_data['step9_result'] = insp_res
             next_step = 11 if insp_res == "合格" else 10
             
@@ -178,7 +182,8 @@ def page_case_management():
             st.markdown("**Step 11: 照片編碼**")
             comp_chk = st.checkbox("照片已完成編碼作業", value=step_data.get('step11_photo_done', False))
             new_step_data['step11_photo_done'] = comp_chk
-            new_step_data['step11_date'] = st.date_input("完成日期").strftime("%Y-%m-%d")
+            d11 = pd.to_datetime(step_data.get("step11_date", datetime.today().strftime("%Y-%m-%d"))).date()
+            new_step_data['step11_date'] = st.date_input("完成日期", value=d11).strftime("%Y-%m-%d")
             
         elif current_step == 12:
             st.markdown("**Step 12: 修改申報圖面 (14 項複核清單)**")
@@ -220,8 +225,10 @@ def page_case_management():
             if decision == "給技師確認":
                 st.markdown("---")
                 st.markdown("👨‍🔧 **技師填寫區 (送件前確認)**")
-                out_date = st.date_input("簽證日期")
-                out_res = st.selectbox("簽證結果", ["合格", "提改善件", "先送合格"])
+                d14 = pd.to_datetime(step_data.get("step14_tech_date", datetime.today().strftime("%Y-%m-%d"))).date()
+                out_date = st.date_input("簽證日期", value=d14)
+                r14_list = ["合格", "提改善件", "先送合格"]
+                out_res = st.selectbox("簽證結果", r14_list, index=r14_list.index(step_data.get('step14_tech_res')) if step_data.get('step14_tech_res') in r14_list else 0)
                 new_step_data['step14_tech_date'] = out_date.strftime("%Y-%m-%d")
                 new_step_data['step14_tech_res'] = out_res
                 
@@ -241,8 +248,10 @@ def page_case_management():
 
         elif current_step == 15:
             st.markdown("**Step 15: 通知業主缺失**")
-            t = st.date_input("通知日期")
-            m = st.selectbox("通知方式", ["電話", "Email", "Line", "紙本"])
+            d15 = pd.to_datetime(step_data.get("step15_date", datetime.today().strftime("%Y-%m-%d"))).date()
+            t = st.date_input("通知日期", value=d15)
+            m15_list = ["電話", "Email", "Line", "紙本"]
+            m = st.selectbox("通知方式", m15_list, index=m15_list.index(step_data.get('step15_method')) if step_data.get('step15_method') in m15_list else 0)
             new_step_data['step15_date'] = t.strftime("%Y-%m-%d")
             new_step_data['step15_method'] = m
             next_step = 16
@@ -250,12 +259,13 @@ def page_case_management():
         elif current_step == 16:
             st.markdown("**Step 16: 業主回覆追蹤**")
             n = st.text_input("業主姓名/暱稱", value=step_data.get('step16_name', ''))
-            d = st.date_input("回覆日期")
+            d16 = pd.to_datetime(step_data.get("step16_date", datetime.today().strftime("%Y-%m-%d"))).date()
+            d = st.date_input("回覆日期", value=d16)
             new_step_data['step16_name'] = n
             new_step_data['step16_date'] = d.strftime("%Y-%m-%d")
             
             status_opt = ["待覆", "申報缺失件", "已完成改善"]
-            s = st.selectbox("處理狀態", status_opt)
+            s = st.selectbox("處理狀態", status_opt, index=status_opt.index(step_data.get('step16_status')) if step_data.get('step16_status') in status_opt else 0)
             new_step_data['step16_status'] = s
             
             if s in ["申報缺失件", "已完成改善"]:
@@ -286,13 +296,15 @@ def page_case_management():
 
         elif current_step == 18:
             st.markdown("**Step 18: 送件狀態**")
-            s = st.radio("狀態選擇", ["合格申報", "缺失件申報"])
+            s18_list = ["合格申報", "缺失件申報"]
+            s = st.radio("狀態選擇", s18_list, index=s18_list.index(step_data.get('step18_status')) if step_data.get('step18_status') in s18_list else 0)
             new_step_data['step18_status'] = s
             next_step = 19
 
         elif current_step == 19:
             st.markdown("**Step 19: 審核狀態**")
-            s = st.selectbox("官方審核狀態", ["已送件待審", "被退件", "核准", "已核准需補件"])
+            s19_list = ["已送件待審", "被退件", "核准", "已核准需補件"]
+            s = st.selectbox("官方審核狀態", s19_list, index=s19_list.index(step_data.get('step19_status')) if step_data.get('step19_status') in s19_list else 0)
             new_step_data['step19_status'] = s
             if s == "被退件":
                 next_step = 13
@@ -304,7 +316,8 @@ def page_case_management():
 
         elif current_step == 20:
             st.markdown("**Step 20: 列印報告**")
-            s = st.radio("列印狀態", ["待列印", "已列印"])
+            s20_list = ["待列印", "已列印"]
+            s = st.radio("列印狀態", s20_list, index=s20_list.index(step_data.get('step20_status')) if step_data.get('step20_status') in s20_list else 0)
             new_step_data['step20_status'] = s
             if s == "已列印":
                 next_step = 21
@@ -313,11 +326,13 @@ def page_case_management():
 
         elif current_step == 21:
             st.markdown("**Step 21: 排程更新 (關鍵聯動排程系統)**")
-            ndd = st.date_input("登錄下一次申報日 (將連動自動建案排程)")
+            d21_1 = pd.to_datetime(step_data.get("next_declare_date", datetime.today().strftime("%Y-%m-%d"))).date()
+            ndd = st.date_input("登錄下一次申報日 (將連動自動建案排程)", value=d21_1)
             new_step_data['next_declare_date'] = ndd.strftime("%Y-%m-%d")
             
             if step_data.get('step19_status') == "已核准需補件":
-                im_d = st.date_input("改善件申報日")
+                d21_2 = pd.to_datetime(step_data.get("step21_improve_date", datetime.today().strftime("%Y-%m-%d"))).date()
+                im_d = st.date_input("改善件申報日", value=d21_2)
                 new_step_data['step21_improve_date'] = im_d.strftime("%Y-%m-%d")
             
             next_step = 22
@@ -328,7 +343,8 @@ def page_case_management():
             deposit = float(step_data.get('deposit_amount', 0))
             st.info(f"💰 總報價: **{quote}**  |  已收訂金: **{deposit}**  |  **待收尾款**: {quote - deposit}")
             
-            action = st.radio("後續行動", ["前往請款登錄", "呆帳結案"])
+            a22_list = ["前往請款登錄", "呆帳結案"]
+            action = st.radio("後續行動", a22_list, index=a22_list.index(step_data.get('step22_action')) if step_data.get('step22_action') in a22_list else 0)
             new_step_data['step22_action'] = action
             if action == "呆帳結案":
                 next_step = 25
@@ -348,17 +364,19 @@ def page_case_management():
 
         elif current_step == 24:
             st.markdown("**Step 24: 寄送報告**")
-            m = st.radio("寄送方式", ["郵寄", "親送"])
+            m24_list = ["郵寄", "親送"]
+            m = st.radio("寄送方式", m24_list, index=m24_list.index(step_data.get('step24_method')) if step_data.get('step24_method') in m24_list else 0)
             new_step_data['step24_method'] = m
             if m == "郵寄":
-                new_step_data['step24_tracking'] = st.text_input("紀錄單號")
+                new_step_data['step24_tracking'] = st.text_input("紀錄單號", value=step_data.get('step24_tracking', ''))
             else:
-                new_step_data['step24_photo_chk'] = st.checkbox("已勾選照片歸檔確認")
+                new_step_data['step24_photo_chk'] = st.checkbox("已勾選照片歸檔確認", value=step_data.get('step24_photo_chk', False))
             next_step = 25
 
         elif current_step == 25:
             st.markdown("**Step 25: 對帳與結案 (主管負責)**")
-            in_d = st.date_input("入帳日期")
+            d25 = pd.to_datetime(step_data.get("step25_in_date", datetime.today().strftime("%Y-%m-%d"))).date()
+            in_d = st.date_input("入帳日期", value=d25)
             total_in = st.number_input("實收總額", value=float(step_data.get('total_price', 0)))
             new_step_data['step25_in_date'] = in_d.strftime("%Y-%m-%d")
             new_step_data['step25_total_in'] = total_in
@@ -381,7 +399,16 @@ def page_case_management():
             
     next_assignee = st.selectbox("指派下一階段負責人 (必填)", [""] + USERS, index=default_assignee_idx)
     
-    if st.button("儲存並推進狀態"):
+    
+    col_submit, col_back = st.columns([1, 4])
+    with col_submit:
+        submitted = st.button("儲存/下一步", type="primary")
+    with col_back:
+        backed = False
+        if current_step > 1:
+            backed = st.button("⏪ 回上一步")
+
+    if submitted:
         # 結案時，如果不指派負責人，這裡自動塞入系統處理，或者強迫還是選一個
         if next_step == 0:
             next_assignee = "無 (已結案)"
@@ -395,6 +422,41 @@ def page_case_management():
                 st.rerun()
             except Exception as e:
                 st.error(f"推進失敗: {str(e)}")
+                
+    if backed:
+        prev_step = None
+        if current_step == 2: prev_step = 1
+        elif current_step == 3: prev_step = 2
+        elif current_step == 4: prev_step = 3
+        elif current_step == 5: prev_step = 4
+        elif current_step == 7: prev_step = 5
+        elif current_step == 8: prev_step = 7
+        elif current_step == 6: prev_step = 8
+        elif current_step == 9: prev_step = 6
+        elif current_step == 10: prev_step = 9
+        elif current_step == 11: prev_step = 10 if step_data.get('step9_result') == "不合格" else 9
+        elif current_step == 12: prev_step = 11
+        elif current_step == 13: prev_step = 12
+        elif current_step == 14: prev_step = 13
+        elif current_step == 15: prev_step = 14
+        elif current_step == 16: prev_step = 15
+        elif current_step == 17: prev_step = 16 if step_data.get('step14_decision', '') == "照舊簽有缺失" else 14
+        elif current_step == 18: prev_step = 17
+        elif current_step == 19: prev_step = 18
+        elif current_step == 20: prev_step = 19
+        elif current_step == 21: prev_step = 20
+        elif current_step == 22: prev_step = 14 if step_data.get('step14_decision', '') == "案件不申報" else 21
+        elif current_step == 23: prev_step = 22
+        elif current_step == 24: prev_step = 23
+        elif current_step == 25: prev_step = 24
+        
+        target_assignee = next_assignee if next_assignee else st.session_state['current_user']
+        try:
+            advance_case_step(selected_case['id'], prev_step, target_assignee, new_step_data)
+            st.success("已退回前一步驟！")
+            st.rerun()
+        except Exception as e:
+            st.error(f"退回失敗: {str(e)}")
 
 
 def page_client_management():
@@ -429,7 +491,7 @@ def page_client_management():
                     "申報日期": sd.get('step11_date', ''),
                     "結案方式": sd.get('step24_method', '')
                 })
-            st.dataframe(pd.DataFrame(history_data), use_container_width=True)
+            st.dataframe(pd.DataFrame(history_data), width='stretch')
         else:
             st.info("該客戶尚無歷史結案紀錄。")
     else:
@@ -526,7 +588,7 @@ def page_manager_dashboard():
     """)
     if dispatch_cases:
         df_dispatch = pd.DataFrame(dispatch_cases)
-        st.dataframe(df_dispatch, use_container_width=True)
+        st.dataframe(df_dispatch, width='stretch')
     else:
         st.info("目前無待發包圖面案件。")
         
@@ -592,7 +654,7 @@ def page_finance_export():
     col2.metric("呆帳總額", f"{total_bad_debt:,.0f}")
     
     df = pd.DataFrame(fin_data)
-    st.dataframe(df, use_container_width=True)
+    st.dataframe(df, width='stretch')
     
     import io
     buffer = io.BytesIO()

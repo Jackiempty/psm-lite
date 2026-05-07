@@ -5,6 +5,6 @@ services:
     ports:
       - "8501:8501"
     volumes:
-      # 將資料庫掛載到外部以持久化資料
-      - ./psm-lite.db:/app/psm-lite.db
+      # 將資料夾掛載到外部以持久化資料
+      - ./data:/app/data
     restart: unless-stopped

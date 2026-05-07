@@ -1,9 +1,13 @@
 import sqlite3
 import json
+import os
 from datetime import datetime
 from contextlib import contextmanager
 
-DB_PATH = "psm-lite.db"
+if not os.path.exists("data"):
+    os.makedirs("data")
+
+DB_PATH = "data/psm-lite.db"
 
 @contextmanager
 def get_db_connection():
